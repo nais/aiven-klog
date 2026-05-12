@@ -65,5 +65,5 @@ jobs:
           targets: |
             [
               { "target": { "kind": "tenant", "tenant": "ci-nais" }, "wait": true },
-              { "target": { "kind": "tenant" } }
+              { "target": { "kind": "tenant", "kafka": "enabled" } }
             ]

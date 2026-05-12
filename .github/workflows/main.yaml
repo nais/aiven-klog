@@ -50,15 +50,20 @@ jobs:
            echo $version
            echo "version=${version}" >> "$GITHUB_OUTPUT"
 
-  rollout:
-    name: Rollout
+  deploy:
+    name: Deploy
     needs:
       - chart
     runs-on: fasit-deploy
     permissions:
       id-token: write
     steps:
-      - uses: nais/fasit-deploy@v2 # ratchet:exclude
+      - uses: nais/fasit-deploy@v4 # ratchet:exclude
         with:
           chart: oci://${{ env.GOOGLE_REGISTRY }}/nais-io/nais/feature/aiven-klog
           version: ${{ needs.chart.outputs.version }}
+          targets: |
+            [
+              { "target": { "kind": "tenant", "tenant": "ci-nais" }, "wait": true },
+              { "target": { "kind": "tenant", "kafka": "enabled" } }
+            ]
